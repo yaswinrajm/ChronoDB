@@ -1,1 +1,0 @@
-{"doc_1": {"vector": [0.1, 0.2, 0.3], "metadata": {"text": "Hello world"}}, "apple_fruit": {"vector": [1.0, 0.0, 0.0], "metadata": {"text": "A juicy red apple"}}, "space_rocket": {"vector": [0.0, 1.0, 0.0], "metadata": {"text": "Falcon 9 heavy rocket launcher"}}, "banana_fruit": {"vector": [0.9, 0.1, 0.0], "metadata": {"text": "A yellow organic banana"}}}

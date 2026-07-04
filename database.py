@@ -57,11 +57,5 @@ if __name__ == "__main__":
 
     # Now, let's pretend a user searches for something close to fruit
     # Our query vector points heavily toward the 'X' axis (where fruits live)
-    query_vec = [1.0, 0.0, 0.0]
 
-    # Execute search
-    top_matches = db.query(query_vec, k=2)
 
-    print("\n--- SEARCH RESULTS ---")
-    for v_id, score, meta in top_matches:
-        print(f"Match: {v_id} | Score: {score:.4f} | Text: {meta['text']}")
