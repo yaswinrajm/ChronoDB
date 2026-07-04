@@ -37,10 +37,31 @@ class ChronoDB:
 
     def query(self, query_vector, k=3):
         results = []
-        for vector_id, data in self.vectors.items():
+        for vector_id, data in self.vector.items():
             stored_vector = data["vector"]
             score = cosine_similarity(query_vector, stored_vector)
-            results.extend(vector_id, score, data["metadata"])
+            results.append((vector_id, score, data["metadata"]))
         results.sort(key=lambda x: x[1], reverse=True)
         return results[:k]
     pass
+
+
+if __name__ == "__main__":
+    db = ChronoDB()
+
+    # Let's seed the database with three distinct concept vectors
+    db.insert("apple_fruit", [1.0, 0.0, 0.0], metadata={"text": "A juicy red apple"})
+    db.insert("space_rocket", [0.0, 1.0, 0.0], metadata={"text": "Falcon 9 heavy rocket launcher"})
+    db.insert("banana_fruit", [0.9, 0.1, 0.0], metadata={"text": "A yellow organic banana"})
+    db.save()
+
+    # Now, let's pretend a user searches for something close to fruit
+    # Our query vector points heavily toward the 'X' axis (where fruits live)
+    query_vec = [1.0, 0.0, 0.0]
+
+    # Execute search
+    top_matches = db.query(query_vec, k=2)
+
+    print("\n--- SEARCH RESULTS ---")
+    for v_id, score, meta in top_matches:
+        print(f"Match: {v_id} | Score: {score:.4f} | Text: {meta['text']}")
