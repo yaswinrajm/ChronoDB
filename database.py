@@ -1,5 +1,6 @@
 import json
 import os
+from distance import cosine_similarity
 
 class ChronoDB:
     def __init__(self,storage_path = 'database.cdb'):
@@ -21,6 +22,7 @@ class ChronoDB:
         with open(self.storage_path, 'w') as file:
         # 2. Use json.dump() to save self.vector into the file
             json.dump(self.vector, file)
+        pass
 
     def load(self):
         if os.path.exists(self.storage_path):
@@ -30,17 +32,15 @@ class ChronoDB:
         else:
             self.vector = {}
             print('no database found. staring with a empty database')
+        pass
 
 
-if __name__ == "__main__":
-    # 1. Initialize your DB
-    db = ChronoDB()
-
-    # 2. Try inserting a fake vector
-    db.insert("doc_1", [0.1, 0.2, 0.3], metadata={"text": "Hello world"})
-
-    # 3. Save it to disk
-    db.save()
-    print("Database saved successfully!")
-
-    # 4. Check your folder! A file called 'database.cdb' should have appeared.
+    def query(self, query_vector, k=3):
+        results = []
+        for vector_id, data in self.vectors.items():
+            stored_vector = data["vector"]
+            score = cosine_similarity(query_vector, stored_vector)
+            results.extend(vector_id, score, data["metadata"])
+        results.sort(key=lambda x: x[1], reverse=True)
+        return results[:k]
+    pass
